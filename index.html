@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <div class="game-container">
         <header class="game-header">
@@ -27,8 +29,55 @@
             </div>
         </header>
 
+        <!-- Difficulty Selector -->
+        <div class="difficulty-selector">
+            <span class="difficulty-label">DIFFICULTY:</span>
+            <div class="difficulty-buttons">
+                <button class="difficulty-btn" data-difficulty="easy" id="btn-easy">
+                    <span class="diff-icon">🌱</span>
+                    <span class="diff-name">Easy</span>
+                </button>
+                <button class="difficulty-btn active" data-difficulty="medium" id="btn-medium">
+                    <span class="diff-icon">⚡</span>
+                    <span class="diff-name">Medium</span>
+                </button>
+                <button class="difficulty-btn" data-difficulty="hard" id="btn-hard">
+                    <span class="diff-icon">🔥</span>
+                    <span class="diff-name">Hard</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Stats Bar -->
+        <div class="game-stats-bar">
+            <div class="stat-item">
+                <span class="stat-icon">🎯</span>
+                <span class="stat-value" id="move-count">0</span>
+                <span class="stat-label">Moves</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">⏱️</span>
+                <span class="stat-value" id="timer">00:00</span>
+                <span class="stat-label">Time</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">↩️</span>
+                <span class="stat-value" id="undos-remaining">3</span>
+                <span class="stat-label">Undos</span>
+            </div>
+        </div>
+
+        <!-- Controls -->
         <div class="controls">
-            <button class="btn btn-new-game" id="new-game-btn">New Game</button>
+            <button class="btn btn-new-game" id="new-game-btn">
+                <span class="btn-icon">🔄</span> New Game
+            </button>
+            <button class="btn btn-undo" id="undo-btn" disabled>
+                <span class="btn-icon">↩️</span> Undo
+            </button>
+            <button class="btn btn-theme" id="theme-btn" title="Toggle Theme">
+                <span class="btn-icon" id="theme-icon">🌙</span>
+            </button>
         </div>
 
         <div class="game-board-wrapper">
@@ -61,6 +110,10 @@
                 <div class="overlay-content">
                     <h2>Game Over!</h2>
                     <p>Final Score: <span id="final-score">0</span></p>
+                    <div class="final-stats">
+                        <span>Moves: <strong id="final-moves">0</strong></span>
+                        <span>Time: <strong id="final-time">00:00</strong></span>
+                    </div>
                     <button class="btn btn-try-again" id="try-again-btn">Try Again</button>
                 </div>
             </div>
@@ -70,6 +123,10 @@
                 <div class="overlay-content">
                     <h2>🎉 You Win! 🎉</h2>
                     <p>You reached <strong>2048!</strong></p>
+                    <div class="final-stats">
+                        <span>Moves: <strong id="win-moves">0</strong></span>
+                        <span>Time: <strong id="win-time">00:00</strong></span>
+                    </div>
                     <div class="win-buttons">
                         <button class="btn btn-continue" id="continue-btn">Keep Playing</button>
                         <button class="btn btn-try-again" id="new-game-win-btn">New Game</button>
@@ -78,11 +135,38 @@
             </div>
         </div>
 
-        <div class="instructions">
-            <p><strong>HOW TO PLAY:</strong> Use your <strong>arrow keys</strong> or <strong>swipe</strong> to move the tiles. Tiles with the same number <strong>merge</strong> when they touch. Add them up to reach <strong>2048!</strong></p>
+        <!-- Statistics Panel -->
+        <div class="stats-panel" id="stats-panel">
+            <div class="stats-header" id="stats-toggle">
+                <span>📊 Statistics</span>
+                <span class="stats-arrow" id="stats-arrow">▼</span>
+            </div>
+            <div class="stats-content" id="stats-content">
+                <div class="stats-grid">
+                    <div class="stats-item">
+                        <span class="stats-number" id="games-played">0</span>
+                        <span class="stats-name">Games Played</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-number" id="games-won">0</span>
+                        <span class="stats-name">Games Won</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-number" id="highest-tile">0</span>
+                        <span class="stats-name">Highest Tile</span>
+                    </div>
+                    <div class="stats-item">
+                        <span class="stats-number" id="total-moves">0</span>
+                        <span class="stats-name">Total Moves</span>
+                    </div>
+                </div>
+            </div>
         </div>
+
+
     </div>
 
     <script src="game.js"></script>
 </body>
+
 </html>
