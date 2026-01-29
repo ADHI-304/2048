@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>2048 Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <div class="title-section">
+                <h1>2048</h1>
+                <p class="tagline">Join the tiles, get to <strong>2048!</strong></p>
+            </div>
+            <div class="scores-container">
+                <div class="score-box">
+                    <span class="score-label">SCORE</span>
+                    <span class="score-value" id="score">0</span>
+                    <div class="score-addition" id="score-addition"></div>
+                </div>
+                <div class="score-box">
+                    <span class="score-label">BEST</span>
+                    <span class="score-value" id="best-score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="controls">
+            <button class="btn btn-new-game" id="new-game-btn">New Game</button>
+        </div>
+
+        <div class="game-board-wrapper">
+            <div class="game-board" id="game-board">
+                <!-- Grid cells (background) -->
+                <div class="grid-background">
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                </div>
+                <!-- Tile container -->
+                <div class="tile-container" id="tile-container"></div>
+            </div>
+
+            <!-- Game Over Overlay -->
+            <div class="game-overlay" id="game-over-overlay">
+                <div class="overlay-content">
+                    <h2>Game Over!</h2>
+                    <p>Final Score: <span id="final-score">0</span></p>
+                    <button class="btn btn-try-again" id="try-again-btn">Try Again</button>
+                </div>
+            </div>
+
+            <!-- Win Overlay -->
+            <div class="game-overlay win-overlay" id="win-overlay">
+                <div class="overlay-content">
+                    <h2>🎉 You Win! 🎉</h2>
+                    <p>You reached <strong>2048!</strong></p>
+                    <div class="win-buttons">
+                        <button class="btn btn-continue" id="continue-btn">Keep Playing</button>
+                        <button class="btn btn-try-again" id="new-game-win-btn">New Game</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <p><strong>HOW TO PLAY:</strong> Use your <strong>arrow keys</strong> or <strong>swipe</strong> to move the tiles. Tiles with the same number <strong>merge</strong> when they touch. Add them up to reach <strong>2048!</strong></p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
